@@ -17,7 +17,7 @@ import { firebaseConfig } from "./firebase-config.js";
 const app = initializeApp(firebaseConfig);
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.8-flash";
 const draftModel = getGenerativeModel(ai, {
   model: MODEL,
   mode: InferenceMode.PREFER_ON_DEVICE,
