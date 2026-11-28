@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CosCaption — Offline-first cosplay photo caption assistant</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; max-width: 960px; margin-inline: auto; }
+  h1 { font-size: 1.3rem; margin-bottom: 4px; }
+  .sub { opacity: .75; margin-top: 0; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 110px; padding: 10px; font-size: 1rem; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; align-items: center; }
+  button { padding: 10px 16px; font-size: 1rem; cursor: pointer; }
+  button.small { padding: 4px 10px; font-size: .85rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+  .card { border: 1px solid #8886; border-radius: 10px; padding: 12px; white-space: pre-wrap; min-height: 120px; }
+  .card h2 { font-size: 1rem; margin-top: 0; display: flex; justify-content: space-between; align-items: center; }
+  .badge { display: inline-block; font-size: .75rem; border: 1px solid #8888; border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+  #status { font-size: .9rem; opacity: .85; min-height: 1.2em; }
+  .env { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .env span { font-size: .82rem; border: 1px solid #8888; border-radius: 999px; padding: 2px 10px; }
+  .env b { font-weight: 600; }
+  .ok { color: #1a7f37; } .warn { color: #b25e09; } .off { color: #b3261e; }
+</style>
+</head>
+<body>
+  <h1>CosCaption <span class="badge">hybrid AI</span></h1>
+  <p class="sub">Caption + hashtag drafts for cosplay photos — generated on-device at the shoot (even offline), polished in the cloud back home.</p>
+
+  <div class="env" aria-label="Environment status">
+    <span>Gemini Nano on this device: <b id="nanoState">checking…</b></span>
+    <span>Network: <b id="netState">checking…</b></span>
+    <span>Inference: <b>Firebase AI Logic</b></span>
+  </div>
+
+  <label for="memo">Photo memo (what you shot: character, location, mood, costume details…)</label>
+  <textarea id="memo" placeholder="e.g. Rooftop at sunset, original military-style costume, low-angle shot with the city behind, a little wind in the wig…"></textarea>
+
+  <div class="row">
+    <button id="btnDraft">1. Draft on-device (Gemini Nano)</button>
+    <button id="btnPolish">2. Polish in the cloud</button>
+    <button id="btnSample" class="small">Fill a sample memo</button>
+  </div>
+  <p id="status"></p>
+
+  <div class="cols">
+    <div class="card"><h2>On-device draft <button class="small" id="copyDraft">Copy</button></h2><div id="draftOut">—</div></div>
+    <div class="card"><h2>Cloud polish <button class="small" id="copyPolish">Copy</button></h2><div id="polishOut">—</div></div>
+  </div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
