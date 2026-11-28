@@ -30,7 +30,7 @@ the browser is online/offline, updating as connectivity changes.
 | Step | Where | What happens |
 | --- | --- | --- |
 | 1. Draft | On-device (Gemini Nano) | Memo → caption (2–3 sentences) + 8–12 hashtags |
-| 2. Polish | Cloud (Gemini 2.5 Flash) | Draft + memo → polished caption + hashtags |
+| 2. Polish | Cloud (Gemini 3.8 Flash) | Draft + memo → polished caption + hashtags |
 | 3. Compare | In the page | Both versions side by side, one-tap copy |
 
 All AI inference goes through **Firebase AI Logic** with the Gemini
