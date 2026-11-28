@@ -86,13 +86,22 @@ function buildPolishPrompt(memo, draft) {
 }
 
 // ---- Generation ----------------------------------------------------------
+// Streaming: chunks are rendered as they arrive, which also keeps long
+// cloud generations from dying on a response deadline.
 async function generate(model, prompt, outEl, label) {
   outEl.textContent = "Generating…";
   status(`${label}: requesting…`);
   try {
-    const result = await model.generateContent(prompt);
-    const text = result.response.text();
-    outEl.textContent = text;
+    const { stream } = await model.generateContentStream(prompt);
+    let text = "";
+    for await (const chunk of stream) {
+      const t = chunk.text();
+      if (t) {
+        text += t;
+        outEl.textContent = text;
+      }
+    }
+    if (!text) throw new Error("empty response");
     status(`${label}: done.`);
     return text;
   } catch (e) {
